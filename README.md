@@ -51,7 +51,6 @@ The application operates completely offline and uses CSV files for local data st
 - CSV
 - OpenPyXL
 - Jdatetime
-- Hashlib
 
 ## Installation
 
