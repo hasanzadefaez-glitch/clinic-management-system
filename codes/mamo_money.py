@@ -16,7 +16,7 @@ def mamo_sum_money(username,window):
                         rely=0.165,
                         anchor="center",
                         relwidth=1)
-    window3.photo=PhotoImage(file=r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\photos\user_photo.png")
+    window3.photo=PhotoImage(file=r"photos\user_photo.png")
     lbl_photo=Label(frame_top,image=window3.photo,bd=0)
     lbl_photo.grid(pady=20,
                     padx=40,

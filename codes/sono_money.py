@@ -13,7 +13,7 @@ def sono_money(username,window):
                         rely=0.165,
                         anchor="center",
                         relwidth=1)
-    window3.photo=PhotoImage(file=r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\photos\user_photo.png")
+    window3.photo=PhotoImage(file=r"photos\user_photo.png")
     lbl_photo=Label(frame_top,image=window3.photo,bd=0)
     lbl_photo.grid(pady=20,
                     padx=40,
@@ -135,7 +135,7 @@ def sono_money_sum(from_entry,to_entry,request):
     while current_date <= date2:
         dates.append(current_date.strftime("%Y/%m/%d"))
         current_date += timedelta(days=1)
-    with open(r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv","r",encoding="utf-8-sig") as file:
+    with open(r"database\sono\sono_pateint.csv","r",encoding="utf-8-sig") as file:
         pateints=csv.DictReader(file)
         for pateint in pateints:
             

@@ -204,16 +204,6 @@ def show_help(key):
     top.pack(fill="x")
     Label(top, text=page["title"], font=("Calibri", 25, "bold"),
           bg=TOP_BG, fg=FG).pack(pady=15)
-
-    # عکس راهنما (اختیاری)
-    photo_path = resource_path(*page["image"]) if page.get("image") else None
-    if photo_path and os.path.isfile(photo_path):
-        try:
-            window.photo = PhotoImage(file=photo_path)
-            Label(main_frame, image=window.photo, bd=0, bg=BG).pack()
-        except TclError:
-            pass
-
     # فریم توضیحات
     info_frame = Frame(main_frame, bg=BG, bd=0)
     info_frame.pack(fill="x")

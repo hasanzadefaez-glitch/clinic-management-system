@@ -17,7 +17,7 @@ def sono_search(username,window):
                             rely=0.165,
                             anchor="center",
                             relwidth=1)
-        window4.photo=PhotoImage(file=r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\photos\user_photo.png")
+        window4.photo=PhotoImage(file=r"photos\user_photo.png")
         lbl_photo=Label(frame_top,image=window4.photo,bd=0)
         lbl_photo.grid(pady=20,
                         padx=40,
@@ -160,7 +160,7 @@ def sono_get_patient(by,user,frame,username):
         tree_view.pack(side="left", fill="both", expand=True)
         scrollbar.pack(side="right", fill="y")
         list_frame.place(relwidth=1,relx=0,rely=.45,relheight=.57)
-        with open(r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv", "r", newline="", encoding="utf-8-sig") as read_file:
+        with open(r"database\sono\sono_pateint.csv", "r", newline="", encoding="utf-8-sig") as read_file:
                 reader=csv.DictReader(read_file)
                 rows=[]
                 if by.strip()=="":
@@ -239,7 +239,7 @@ def sono_get_patient(by,user,frame,username):
     except TypeError:
         messagebox.showerror("خطا","خطای داخلی در پردازش اطلاعات رخ داده است.")
         return
-    #except ValueError:
+    except ValueError:
         messagebox.showerror("خطا","مقدار واردشده قابل پردازش نیست. لطفاً اطلاعات را بررسی کنید.")
         return
 def sono_edit(username,window,user_info):
@@ -251,7 +251,7 @@ def sono_edit(username,window,user_info):
                                 rely=0.165,
                                 anchor="center",
                                 relwidth=1)
-            window4.photo=PhotoImage(file=r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\photos\user_photo.png")
+            window4.photo=PhotoImage(file=r"photos\user_photo.png")
             lbl_photo=Label(frame_top,image=window4.photo,bd=0)
             lbl_photo.grid(pady=20,
                             padx=40,
@@ -490,18 +490,18 @@ def sono_edit_patient(info,entris,user_info):
                 info.config(text=result_age,fg="#FF0000")
                 info.grid(row=1,column=0,pady=15)
                 return
-        a=os.path.exists(r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv")
+        a=os.path.exists(r"database\sono\sono_pateint.csv")
         if a==False:
             messagebox.showerror("خطا", "دیتابیس اصلی پاک شده است (زنگ بزن به فائز)")
             return
-        b=os.path.getsize(r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv")
+        b=os.path.getsize(r"database\sono\sono_pateint.csv")
         items=["نام","شماره تماس","کد ملی","دکتر فرستنده","سن","نوع بیمه","نوع درخواست","پول نقد","پول کارتی","تاریخ"]
         if b<=120:
-                with open(r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv", "a", newline="", encoding="utf-8-sig") as create_header:
+                with open(r"database\sono\sono_pateint.csv", "a", newline="", encoding="utf-8-sig") as create_header:
                     write=csv.DictWriter(create_header,fieldnames=items)
                     write.writeheader()
         with open(
-        r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv","r",newline="",encoding="utf-8-sig") as file:
+        r"database\sono\sono_pateint.csv","r",newline="",encoding="utf-8-sig") as file:
             reader = csv.DictReader(file)
             patients = []
             for patient in reader:
@@ -526,7 +526,7 @@ def sono_edit_patient(info,entris,user_info):
                                      "تاریخ":user_info[9]})
                 else:
                     patients.append(patient)
-        with open(r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv","w",newline="",encoding="utf-8-sig") as file:
+        with open(r"database\sono\sono_pateint.csv","w",newline="",encoding="utf-8-sig") as file:
             writer = csv.DictWriter(file, fieldnames=items)
             writer.writeheader()
             writer.writerows(patients)
@@ -537,7 +537,7 @@ def sono_edit_patient(info,entris,user_info):
     except IsADirectoryError:
         messagebox.showerror("خطا","محل دیتابیس اصلی تغییر کرده(زنگ بزن به فائز)")
         return
-    #except OSError:
+    except OSError:
         messagebox.showerror("خطا","خطایی در سیستم ذخیره‌سازی رخ داده است. فضای دیسک و دسترسی فایل را بررسی کنید.")
         return
     except csv.Error:
@@ -558,7 +558,7 @@ def sono_edit_patient(info,entris,user_info):
     except TypeError:
         messagebox.showerror("خطا","خطای داخلی در پردازش اطلاعات رخ داده است.")
         return
-    #except ValueError:
+    except ValueError:
         messagebox.showerror("خطا","مقدار واردشده قابل پردازش نیست. لطفاً اطلاعات را بررسی کنید.")
         return
 def only_numbers(value):
@@ -570,18 +570,18 @@ def sono_delete_patient(entris):
             pass
         else:
             return
-        a=os.path.exists(r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv")
+        a=os.path.exists(r"database\sono\sono_pateint.csv")
         if a==False:
             messagebox.showerror("خطا", "دیتابیس اصلی پاک شده است (زنگ بزن به فائز)")
             return
-        b=os.path.getsize(r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv")
+        b=os.path.getsize(r"database\sono\sono_pateint.csv")
         items=["نام","شماره تماس","کد ملی","دکتر فرستنده","سن","نوع بیمه","نوع درخواست","پول نقد","پول کارتی","تاریخ"]
         if b<=120:
-                with open(r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv", "a", newline="", encoding="utf-8-sig") as create_header:
+                with open(r"database\sono\sono_pateint.csv", "a", newline="", encoding="utf-8-sig") as create_header:
                     write=csv.DictWriter(create_header,fieldnames=items)
                     write.writeheader()
         with open(
-        r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv","r",newline="",encoding="utf-8-sig") as file:
+        r"database\sono\sono_pateint.csv","r",newline="",encoding="utf-8-sig") as file:
             reader = csv.DictReader(file)
             patients = []
             deleted = False
@@ -601,7 +601,7 @@ def sono_delete_patient(entris):
         if not deleted:
             messagebox.showinfo("بیمار یافت نشد", "بیماری با این اطلاعات وجود نداشت")
             return
-        with open(r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv","w",newline="",encoding="utf-8-sig") as file:
+        with open(r"database\sono\sono_pateint.csv","w",newline="",encoding="utf-8-sig") as file:
             writer = csv.DictWriter(file, fieldnames=items)
             writer.writeheader()
             writer.writerows(patients)
@@ -612,7 +612,7 @@ def sono_delete_patient(entris):
     except IsADirectoryError:
         messagebox.showerror("خطا","محل دیتابیس اصلی تغییر کرده(زنگ بزن به فائز)")
         return
-    #except OSError:
+    except OSError:
         messagebox.showerror("خطا","خطایی در سیستم ذخیره‌سازی رخ داده است. فضای دیسک و دسترسی فایل را بررسی کنید.")
         return
     except csv.Error:
@@ -633,11 +633,11 @@ def sono_delete_patient(entris):
     except TypeError:
         messagebox.showerror("خطا","خطای داخلی در پردازش اطلاعات رخ داده است.")
         return
-    #except ValueError:
+    except ValueError:
         messagebox.showerror("خطا","مقدار واردشده قابل پردازش نیست. لطفاً اطلاعات را بررسی کنید.")
         return
 def sono_test_delete(entris):
-    with open(r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv", "r", newline="") as file:
+    with open(r"database\sono\sono_pateint.csv", "r", newline="") as file:
         reader=csv.DictReader(file)
         for patient in reader:
             if (patient["نام"].strip() == entris[0].get().strip() and
@@ -655,7 +655,7 @@ def sono_test_delete(entris):
             messagebox.showinfo("با موفقیت حذف شد","بیمار با موفقیت حذف شد")
             return
 def sono_test_edit(entris):
-    with open(r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv", "r", newline="") as file:
+    with open(r"database\sono\sono_pateint.csv", "r", newline="") as file:
         reader=csv.DictReader(file)
         for patient in reader:
             if (patient["نام"].strip() == entris[0].get().strip() and

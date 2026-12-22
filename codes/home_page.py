@@ -12,7 +12,7 @@ def home_page_tkinter(username,window1):
                      rely=0.165,
                      anchor="center",
                      relwidth=1)
-    window2.photo=PhotoImage(file=r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\photos\user_photo.png")
+    window2.photo=PhotoImage(file=r"photos\user_photo.png")
     lbl_photo=Label(frame_top,image=window2.photo,bd=0)
     lbl_photo.grid(pady=20,
                    padx=40,

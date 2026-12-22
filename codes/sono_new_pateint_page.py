@@ -106,7 +106,7 @@ def sono_new_pateint_page_tkinter(username,window):
                         rely=0.165,
                         anchor="center",
                         relwidth=1)
-    window3.photo=PhotoImage(file=r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\photos\user_photo.png")
+    window3.photo=PhotoImage(file=r"photos\user_photo.png")
     lbl_photo=Label(frame_top,image=window3.photo,bd=0)
     lbl_photo.grid(pady=20,
                     padx=40,
@@ -291,15 +291,15 @@ def save_sono_pateint(entry_name,
                         entry_cash_money,
                         entry_card_money,]
         items=["نام","شماره تماس","کد ملی","دکتر فرستنده","سن","نوع بیمه","نوع درخواست","پول نقد","پول کارتی","تاریخ"]
-        a=os.path.exists(r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv")
+        a=os.path.exists(r"database\sono\sono_pateint.csv")
         if a==False:
             info_text.config(text="دیتا بیس اصلی پاک شده است!!!(زنگ بزن به فائز)")
             info_text.grid(row=1,column=0,pady=15)
             messagebox.showerror("خطا", "دیتابیس اصلی پاک شده است (زنگ بزن به فائز)")
             return
-        b=os.path.getsize(r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv")
+        b=os.path.getsize(r"database\sono\sono_pateint.csv")
         if b<=125:
-                with open(r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv", "a", newline="", encoding="utf-8-sig") as create_header:
+                with open(r"database\sono\sono_pateint.csv", "a", newline="", encoding="utf-8-sig") as create_header:
                     write=csv.DictWriter(create_header,fieldnames=items)
                     write.writeheader()
         for entry in entris:
@@ -347,7 +347,7 @@ def save_sono_pateint(entry_name,
              info_text.config(text=dublicate_pateint_result,fg="#FF0000")
              info_text.grid(row=1,column=0,pady=15)
              return
-        with open(r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv", "a", newline="") as file:
+        with open(r"database\sono\sono_pateint.csv", "a", newline="") as file:
                 write=csv.DictWriter(file,fieldnames=items)
                 write.writerow({"نام":str(entry_name.get()),
                                 "شماره تماس":str(entry_phone_number.get()),
@@ -398,7 +398,7 @@ def save_sono_pateint(entry_name,
         return
 def test_dublicate_pateint(entris):
     try:
-        with open(r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv", "r", encoding="utf-8-sig") as file:
+        with open(r"database\sono\sono_pateint.csv", "r", encoding="utf-8-sig") as file:
                 pateints=csv.DictReader(file)
                 for pateint in pateints:
                     if (pateint["نام"].strip()==entris[0].get().strip() and 
@@ -446,7 +446,7 @@ def test_dublicate_pateint(entris):
         return
 def test_submit(entris):
     try:
-        with open(r"C:\Users\hasan\OneDrive\Desktop\clinic_app_updated\codes\database\sono\sono_pateint.csv", "r", encoding="utf-8-sig") as file:
+        with open(r"database\sono\sono_pateint.csv", "r", encoding="utf-8-sig") as file:
             pateints=csv.DictReader(file)
             for pateint in pateints:
                 if (pateint["نام"]==entris[0].get() and 
