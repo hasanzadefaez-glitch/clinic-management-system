@@ -15,7 +15,6 @@ The application operates completely offline and uses CSV files for local data st
 - Username and password verification.
 - Login attempt limitation.
 - Temporary account lockout.
-- Password hashing.
 
 ### Medical Departments
 - Sonography management.
